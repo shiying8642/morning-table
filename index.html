@@ -542,6 +542,24 @@ footer p {
   color: #a4774e;
 }
 
+.add-cart-btn {
+  display: block;
+  width: calc(100% - 50px);
+  margin: 20px auto 0;
+  padding: 14px;
+  background: #a4774e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-cart-btn:hover {
+  background: #80603f;
+}
+
 </style>
 </head>
 
@@ -967,6 +985,9 @@ footer p {
         <h3>餐點配料</h3>
         <ul id="modal-ingredients"></ul>
         <div class="menu-modal-price" id="modal-price"></div>
+        <button id="modal-add-cart" class="add-cart-btn">
+  加入購物車
+</button>
       </div>
     </div>
   `;
@@ -1015,6 +1036,93 @@ footer p {
       menuModal.classList.remove("show");
     }
   });
+
+// 購物車資料
+const shoppingCart = [];
+
+// 更新購物車畫面
+function updateCart() {
+  const cartItems = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+
+  cartItems.replaceChildren();
+
+  if (shoppingCart.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "cart-empty";
+    empty.textContent = "目前購物車是空的，快去挑選喜歡的餐點吧！";
+    cartItems.appendChild(empty);
+  }
+
+  let total = 0;
+
+  shoppingCart.forEach((item, index) => {
+    total += item.price * item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const name = document.createElement("span");
+    name.textContent = item.name;
+
+    const price = document.createElement("span");
+    price.textContent = "NT$ " + item.price;
+
+    const minus = document.createElement("button");
+    minus.textContent = "－";
+    minus.addEventListener("click", () => {
+      item.quantity--;
+
+      if (item.quantity <= 0) {
+        shoppingCart.splice(index, 1);
+      }
+
+      updateCart();
+    });
+
+    const quantity = document.createElement("span");
+    quantity.textContent = " " + item.quantity + " ";
+
+    const plus = document.createElement("button");
+    plus.textContent = "＋";
+    plus.addEventListener("click", () => {
+      item.quantity++;
+      updateCart();
+    });
+
+    row.append(name, price, minus, quantity, plus);
+    cartItems.appendChild(row);
+  });
+
+  cartTotal.textContent = "NT$ " + total;
+}
+
+// 加入購物車按鈕
+document.getElementById("modal-add-cart").addEventListener("click", () => {
+  const name = document.getElementById("modal-title").textContent;
+  const priceText = document.getElementById("modal-price").textContent;
+  const price = Number(priceText.replace(/[^\d]/g, ""));
+
+  const existingItem = shoppingCart.find(item => item.name === name);
+
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    shoppingCart.push({
+      name: name,
+      price: price,
+      quantity: 1
+    });
+  }
+
+  updateCart();
+
+  menuModal.classList.remove("show");
+
+  document.getElementById("cart").scrollIntoView({
+    behavior: "smooth"
+  });
+});
 
 </script>
 
