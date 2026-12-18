@@ -485,6 +485,63 @@ footer p {
   letter-spacing: 1px;
 }
 
+.cart-section {
+  padding: 70px 20px;
+  background: #f5f0e8;
+  text-align: center;
+}
+
+.cart-section .section-title {
+  margin-bottom: 30px;
+}
+
+#cart-items {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.cart-empty {
+  text-align: center;
+  color: #887c70;
+  padding: 25px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+.cart-item button {
+  padding: 5px 10px;
+  border: none;
+  background: #a4774e;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-total {
+  max-width: 700px;
+  margin: 25px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #d8cbbb;
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  color: #51463c;
+}
+
+.cart-total strong {
+  color: #a4774e;
+}
+
 </style>
 </head>
 
@@ -604,6 +661,22 @@ footer p {
   </div>
 </section>
 
+<section id="cart" class="cart-section">
+  <div class="section-title">
+    <span>YOUR ORDER</span>
+    <h2>我的購物車</h2>
+    <p>選擇喜愛的餐點，享受美好早晨。</p>
+  </div>
+
+  <div id="cart-items">
+    <p class="cart-empty">目前購物車是空的，快去挑選喜歡的餐點吧！</p>
+  </div>
+
+  <div class="cart-total">
+    <span>總金額</span>
+    <strong id="cart-total">NT$ 0</strong>
+  </div>
+</section>
 <section id="about">
   <div class="about">
     <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="溫暖舒適的空間">
