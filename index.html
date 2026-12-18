@@ -497,6 +497,76 @@ footer p {
   </div>
 </section>
 
+<section class="contact-section" id="reservation">
+  <div class="section-heading">
+    <small>ONLINE RESERVATION</small>
+    <h2>線上訂位</h2>
+    <p>預約一段美好的早午餐時光。</p>
+  </div>
+
+  <div class="contact-container">
+    <form id="reservation-form">
+
+      <div class="form-group">
+        <label>訂位姓名 *</label>
+        <input type="text" name="reservation_name"
+          placeholder="請輸入姓名" required>
+      </div>
+
+      <div class="form-group">
+        <label>聯絡電話 *</label>
+        <input type="tel" name="reservation_phone"
+          placeholder="請輸入電話" required>
+      </div>
+
+      <div class="form-group">
+        <label>用餐日期 *</label>
+        <input type="date" name="reservation_date" required>
+      </div>
+
+      <div class="form-group">
+        <label>用餐時間 *</label>
+        <select name="reservation_time" required>
+          <option value="">請選擇時間</option>
+          <option>09:00</option>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>用餐人數 *</label>
+        <select name="reservation_people" required>
+          <option value="">請選擇人數</option>
+          <option>1 位</option>
+          <option>2 位</option>
+          <option>3 位</option>
+          <option>4 位</option>
+          <option>5 位</option>
+          <option>6 位</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>備註</label>
+        <textarea name="reservation_note"
+          placeholder="其他需求（選填）"></textarea>
+      </div>
+
+      <button type="submit" class="btn"
+        id="reservation-submit-btn">
+        送出訂位
+      </button>
+
+      <p id="reservation-status" role="status"></p>
+
+    </form>
+  </div>
+</section>
+
 <section class="contact-section" id="contact">
   <div class="section-heading">
     <small>CONTACT US</small>
