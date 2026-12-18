@@ -521,7 +521,8 @@ footer p {
 
       <div class="form-group">
         <label>用餐日期 *</label>
-        <input type="date" name="reservation_date" required>
+        <input type="date" name="reservation_date"
+  id="reservation-date" required>
       </div>
 
       <div class="form-group">
@@ -670,6 +671,14 @@ footer p {
   });
   
   const reservationForm = document.getElementById("reservation-form");
+    const reservationDate = document.getElementById("reservation-date");
+
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+
+  reservationDate.min = localToday;
   const reservationStatus = document.getElementById("reservation-status");
   const reservationSubmitBtn = document.getElementById("reservation-submit-btn");
 
