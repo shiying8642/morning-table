@@ -555,22 +555,51 @@ footer p {
   <p style="margin-top:20px">© 2026 Morning Table. All Rights Reserved.</p>
 </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
 <script>
-const form = document.getElementById("contact-form");
-const statusText = document.getElementById("form-status");
-const submitBtn = document.getElementById("submit-btn");
+  emailjs.init({
+    publicKey: "P2pjlWmqKn2cJn7Hq"
+  });
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
+  const form = document.getElementById("contact-form");
+  const statusText = document.getElementById("form-status");
+  const submitBtn = document.getElementById("submit-btn");
 
-  statusText.textContent = "";
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  if (!form.reportValidity()) return;
+    if (!form.reportValidity()) return;
 
-  statusText.textContent =
-    "聯絡表單尚未設定 EmailJS，請完成 EmailJS 串接後即可正式收件。";
-});
+    submitBtn.disabled = true;
+    submitBtn.textContent = "傳送中...";
+    statusText.textContent = "";
+
+    try {
+      await emailjs.sendForm(
+        "service_wqsilak",
+        "template_md59skm",
+        form
+      );
+
+      statusText.textContent =
+        "訊息已成功送出，感謝您的聯絡！";
+
+      form.reset();
+
+    } catch (error) {
+      console.error("EmailJS error:", error);
+
+      statusText.textContent =
+        "傳送失敗，請稍後再試。";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "送出訊息";
+    }
+  });
 </script>
+
 
 </body>
 </html>
