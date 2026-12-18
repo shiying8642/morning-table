@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Table｜美好早晨，從早餐開始</title>
+<meta name="description" content="Morning Table 韓系質感早午餐，提供早午餐、漢堡、義大利麵、鬆餅與咖啡。">
+
+<style>
+:root {
+  --cream: #F8F5EF;
+  --beige: #E9DFD0;
+  --brown: #65513F;
+  --dark: #39332D;
+  --muted: #8B8175;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.8;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  background: rgba(248,245,239,0.96);
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e8dfd4;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--brown);
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  font-size: 14px;
+  color: var(--brown);
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #B38B63;
+}
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, rgba(30,25,20,.58), rgba(30,25,20,.08)),
+    url("https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1800&q=85") center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero small {
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.hero p {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--brown);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #8B7055;
+  transform: translateY(-2px);
+}
+
+section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading small {
+  color: #A68B6D;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: var(--brown);
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 760px;
+  margin: auto;
+}
+
+.intro p {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.menu-section {
+  background: #F0E9DE;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(70,50,30,.06);
+  transition: .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-info {
+  padding: 20px;
+}
+
+.menu-info h3 {
+  color: var(--brown);
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.menu-info p {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 45px;
+}
+
+.price {
+  color: #A77D50;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.about h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: var(--brown);
+  margin-bottom: 18px;
+}
+
+.about p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.contact-section {
+  background: #F0E9DE;
+}
+
+.contact-container {
+  max-width: 720px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(70,50,30,.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: var(--brown);
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #E5DDD2;
+  border-radius: 8px;
+  background: #FCFAF7;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #A68B6D;
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#form-status {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.contact-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+footer {
+  background: #514336;
+  color: #F8F5EF;
+  padding: 40px 8%;
+  text-align: center;
+}
+
+footer h2 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #E2D7C9;
+}
+
+@media(max-width: 800px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 17px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 480px;
+    padding: 50px 7%;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 520px) {
+  .logo {
+    font-size: 23px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card img {
+    height: 230px;
+  }
+
+  .contact-container {
+    padding: 25px 18px;
+  }
+
+  .about img {
+    height: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">Morning Table.</a>
+  <nav>
+    <a href="#home">首頁</a>
+    <a href="#menu">菜單</a>
+    <a href="#about">關於我們</a>
+    <a href="#contact">聯絡我們</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <small>GOOD FOOD · GOOD MORNING</small>
+    <h1>Morning<br>Table.</h1>
+    <p>用一份美好的早午餐，開啟今天的生活。<br>
+    Fresh food, warm moments.</p>
+    <a href="#menu" class="btn">探索美味菜單</a>
+  </div>
+</section>
+
+<section>
+  <div class="intro">
+    <div class="section-heading">
+      <small>WELCOME TO MORNING TABLE</small>
+      <h2>美好的一天，從這裡開始</h2>
+      <p>A little happiness on your table.</p>
+    </div>
+    <p>
+      Morning Table 是一間充滿溫度的早午餐店。
+      我們希望透過新鮮的食材、用心製作的料理，
+      以及舒適溫暖的空間，讓每一位客人都能享受美好的用餐時光。
+    </p>
+    <a href="#about" class="btn">認識我們</a>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-heading">
+    <small>OUR MENU</small>
+    <h2>美味菜單</h2>
+    <p>精選食材，為你準備每一份美好。</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=85" alt="經典早午餐">
+      <div class="menu-info">
+        <h3>經典活力早午餐</h3>
+        <p>香煎蛋、培根、沙拉與酥脆吐司。</p>
+        <div class="price">NT$ 280</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85" alt="美式漢堡">
+      <div class="menu-info">
+        <h3>手作美式漢堡</h3>
+        <p>多汁漢堡排搭配新鮮蔬菜與麵包。</p>
+        <div class="price">NT$ 250</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=85" alt="義大利麵">
+      <div class="menu-info">
+        <h3>奶油白醬義大利麵</h3>
+        <p>濃郁奶油醬汁與香氣十足的配料。</p>
+        <div class="price">NT$ 260</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=85" alt="鬆餅">
+      <div class="menu-info">
+        <h3>蜂蜜奶油鬆餅</h3>
+        <p>鬆軟香甜的鬆餅，搭配蜂蜜與奶油。</p>
+        <div class="price">NT$ 190</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85" alt="拿鐵咖啡">
+      <div class="menu-info">
+        <h3>香醇拿鐵咖啡</h3>
+        <p>濃郁咖啡與細緻奶泡的完美結合。</p>
+        <div class="price">NT$ 130</div>
+      </div>
+    </article>
+
+    <article class="menu-card">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="手沖咖啡">
+      <div class="menu-info">
+        <h3>精選手沖咖啡</h3>
+        <p>細細品味咖啡豆的自然香氣。</p>
+        <div class="price">NT$ 150</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="溫暖舒適的空間">
+    <div>
+      <small style="color:#A68B6D;letter-spacing:3px">OUR STORY</small>
+      <h2>關於 Morning Table</h2>
+      <p>
+        每一個早晨，都值得被好好對待。
+        Morning Table 希望成為你生活中溫暖的小角落。
+      </p>
+      <p>
+        從食材挑選到料理製作，我們重視每一個細節，
+        希望讓每一次的相遇，都成為值得回味的美好時光。
+      </p>
+      <p>期待與你一起，享受生活中的每一份美味。</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-heading">
+    <small>CONTACT US</small>
+    <h2>聯絡我們</h2>
+    <p>有任何問題或建議，歡迎與我們聯繫。</p>
+  </div>
+
+  <div class="contact-container">
+    <form id="contact-form">
+
+      <div class="form-group">
+        <label for="name">姓名 *</label>
+        <input type="text" id="name" name="from_name"
+          placeholder="請輸入您的姓名" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">電話 *</label>
+        <input type="tel" id="phone" name="phone"
+          placeholder="請輸入聯絡電話"
+          pattern="[0-9+\-\s()]{8,20}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="from_email"
+          placeholder="請輸入您的 Email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">聯絡內容 *</label>
+        <textarea id="message" name="message"
+          placeholder="請輸入您想告訴我們的內容"
+          required></textarea>
+      </div>
+
+      <button type="submit" class="btn" id="submit-btn">
+        送出訊息
+      </button>
+
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="contact-note">
+      感謝您與 Morning Table 聯繫，我們期待您的訊息。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>Morning Table.</h2>
+  <p>Good Food · Good Morning</p>
+  <p>用心準備每一份美好。</p>
+  <p style="margin-top:20px">© 2026 Morning Table. All Rights Reserved.</p>
+</footer>
+
+<script>
+const form = document.getElementById("contact-form");
+const statusText = document.getElementById("form-status");
+const submitBtn = document.getElementById("submit-btn");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  statusText.textContent = "";
+
+  if (!form.reportValidity()) return;
+
+  statusText.textContent =
+    "聯絡表單尚未設定 EmailJS，請完成 EmailJS 串接後即可正式收件。";
+});
+</script>
+
+</body>
+</html>
