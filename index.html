@@ -668,6 +668,41 @@ footer p {
       submitBtn.textContent = "送出訊息";
     }
   });
+  
+  const reservationForm = document.getElementById("reservation-form");
+  const reservationStatus = document.getElementById("reservation-status");
+  const reservationSubmitBtn = document.getElementById("reservation-submit-btn");
+
+  reservationForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!reservationForm.reportValidity()) return;
+
+    reservationSubmitBtn.disabled = true;
+    reservationSubmitBtn.textContent = "送出中...";
+    reservationStatus.textContent = "";
+
+    try {
+      await emailjs.sendForm(
+        "service_wqsilak",
+        "template_z0buj1r",
+        reservationForm
+      );
+
+      reservationStatus.textContent =
+        "訂位申請已成功送出！我們將盡快與您確認。";
+      reservationForm.reset();
+
+    } catch (error) {
+      console.error("Reservation EmailJS error:", error);
+      reservationStatus.textContent =
+        "訂位送出失敗，請稍後再試。";
+    } finally {
+      reservationSubmitBtn.disabled = false;
+      reservationSubmitBtn.textContent = "送出訂位";
+    }
+  });
+
 </script>
 
 
