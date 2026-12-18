@@ -391,6 +391,89 @@ footer p {
   font-size: 14px;
 }
 
+/* 餐點介紹視窗 */
+.menu-card {
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+}
+
+.menu-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.menu-modal.show {
+  display: flex;
+}
+
+.menu-modal-content {
+  background: #fffaf3;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  position: relative;
+  padding-bottom: 25px;
+}
+
+.menu-modal-content img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+}
+
+.menu-modal-info {
+  padding: 20px 25px;
+  color: #51463c;
+}
+
+.menu-modal-info h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.menu-modal-info h3 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.menu-modal-info p,
+.menu-modal-info li {
+  line-height: 1.8;
+}
+
+.menu-modal-price {
+  color: #a4774e;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.menu-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: #fffaf3;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
 </style>
 </head>
 
@@ -748,6 +831,94 @@ footer p {
     } finally {
       reservationSubmitBtn.disabled = false;
       reservationSubmitBtn.textContent = "送出訂位";
+    }
+  });
+
+  const menuDetails = {
+    "經典活力早午餐": {
+      feature: "以豐盛的早餐組合開啟美好的一天，口感豐富、營養均衡。",
+      ingredients: ["香煎培根", "嫩煎雞蛋", "新鮮生菜", "吐司", "季節配菜"]
+    },
+    "手作美式漢堡": {
+      feature: "外層鬆軟的漢堡麵包，搭配多汁漢堡排與新鮮蔬菜。",
+      ingredients: ["漢堡麵包", "牛肉漢堡排", "起司", "生菜", "番茄"]
+    },
+    "奶油白醬義大利麵": {
+      feature: "濃郁滑順的奶油白醬，搭配香氣十足的義大利麵。",
+      ingredients: ["義大利麵", "奶油白醬", "蘑菇", "洋蔥", "起司"]
+    },
+    "蜂蜜奶油鬆餅": {
+      feature: "鬆軟蓬鬆的鬆餅，淋上香甜蜂蜜，搭配奶油享用。",
+      ingredients: ["手作鬆餅", "蜂蜜", "奶油", "糖粉"]
+    },
+    "香醇拿鐵咖啡": {
+      feature: "濃縮咖啡融合綿密牛奶，口感溫和滑順。",
+      ingredients: ["濃縮咖啡", "新鮮牛奶"]
+    },
+    "精選手沖咖啡": {
+      feature: "以手沖方式呈現咖啡豆的自然香氣與細緻風味。",
+      ingredients: ["精選咖啡豆", "熱水"]
+    }
+  };
+
+  const menuModal = document.createElement("div");
+  menuModal.className = "menu-modal";
+  menuModal.innerHTML = `
+    <div class="menu-modal-content">
+      <button class="menu-modal-close" aria-label="關閉">×</button>
+      <img id="modal-image" src="" alt="">
+      <div class="menu-modal-info">
+        <h2 id="modal-title"></h2>
+        <p id="modal-feature"></p>
+        <h3>餐點配料</h3>
+        <ul id="modal-ingredients"></ul>
+        <div class="menu-modal-price" id="modal-price"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(menuModal);
+
+  document.querySelectorAll(".menu-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const title = card.querySelector("h3").textContent.trim();
+      const detail = menuDetails[title];
+
+      if (!detail) return;
+
+      document.getElementById("modal-image").src =
+        card.querySelector("img").src;
+      document.getElementById("modal-image").alt = title;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-feature").textContent = detail.feature;
+      document.getElementById("modal-price").textContent =
+        card.querySelector(".price").textContent;
+
+      const ingredients = document.getElementById("modal-ingredients");
+      ingredients.replaceChildren();
+
+      detail.ingredients.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ingredients.appendChild(li);
+      });
+
+      menuModal.classList.add("show");
+    });
+  });
+
+  menuModal.querySelector(".menu-modal-close").addEventListener("click", () => {
+    menuModal.classList.remove("show");
+  });
+
+  menuModal.addEventListener("click", event => {
+    if (event.target === menuModal) {
+      menuModal.classList.remove("show");
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      menuModal.classList.remove("show");
     }
   });
 
