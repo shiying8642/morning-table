@@ -735,7 +735,10 @@ footer p {
       );
 
       reservationStatus.textContent =
-        "訂位申請已成功送出！我們將盡快與您確認。";
+        `✓ 訂位申請已成功送出！
+
+餐廳已收到您的資料，將盡快與您聯絡確認。
+感謝您選擇 Morning Table！`;
       reservationForm.reset();
 
     } catch (error) {
